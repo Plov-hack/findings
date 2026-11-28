@@ -102,7 +102,7 @@ Users hate a pet that interrupts without being asked, ignores dismissals, or tal
 ## 2. Character design for "cute but cool" at 24–64 px, and three concepts
 
 ### Takeaway
-At notch scale, cuteness comes from baby-schema proportions: a big head and body blob, big low-set eyes, a tiny or absent mouth. "Cool" comes from restraint: a dark or monochrome look, one accent color, minimal confident motion, and dry humor. The eyes and one appendage (an antenna, ears, or a glow) should carry every state. Recommended hero: **Plovik**, a rice-grain sprite with a glowing carrot-strand antenna. It is the fastest to build (code-drawn SVG/SwiftUI shapes or 32 px pixel art), reads at 24 px, and its antenna is a natural connectivity indicator.
+At notch scale, cuteness comes from baby-schema proportions: a big head and body blob, big low-set eyes, a tiny or absent mouth. "Cool" comes from restraint: a dark or monochrome look, one accent color, minimal confident motion, and dry humor. The eyes and one appendage (an antenna, ears, or a glow) should carry every state. Recommended hero: **Bib**, a rice-grain sprite with a glowing carrot-strand antenna. It is the fastest to build (code-drawn SVG/SwiftUI shapes or 32 px pixel art), reads at 24 px, and its antenna is a natural connectivity indicator.
 
 ### Cited Findings
 - Lorenz's baby schema (Kindchenschema): a larger forehead, round face, big eyes, chubby cheeks, small nose and mouth, and a large head on a small body. — [Wikipedia: Baby schema](https://en.wikipedia.org/wiki/Baby_schema)
@@ -144,17 +144,17 @@ At notch scale, cuteness comes from baby-schema proportions: a big head and body
   - The voice is terse.
   - The notch is a black, terminal-ish space, so lean into a mono, pixel or neon-on-black aesthetic.
 
-**Concept A: Plovik (recommended; nods to the Plov-hack org)**
+**Concept A: Bib (recommended)**
 - **Look.** A chubby, upright rice grain: a capsule body with slight squash, two pill eyes, blush dots. A single wiggly carrot-strand antenna on top with a glowing tip (plov has rice and carrots). An optional tiny cumin-seed freckle.
 - **Personality.** A thrifty, unflappable neighborhood kid who "never wastes a grain". Calm and helpful, with deadpan pride when it answers locally ("cooked it at home").
 - **Signature move ("borrowing a cup of rice from the neighbor").**
   1. The antenna stretches sideways toward the screen edge where the swarm peer is.
   2. A dotted line or "straw" links to a tiny ghost grain or device glyph.
   3. The antenna tip changes from orange to cyan and pulses as data flows.
-  4. When done, Plovik gives a little nod or bow.
+  4. When done, Bib gives a little nod or bow.
 - **Fallbacks.**
   - SMS: the antenna curls into a little envelope.
-  - Queued: Plovik sits in a tiny kazan (pot) with the lid on, steam ticking like a clock, and the queue count shows on the lid.
+  - Queued: Bib sits in a tiny kazan (pot) with the lid on, steam ticking like a clock, and the queue count shows on the lid.
 - **Build cost.** Lowest. It is a capsule plus ellipses plus a bezier antenna, so it can be fully code-drawn (SVG/CSS or SwiftUI `Shape`) with zero asset pipeline.
 
 **Concept B: Lumo (firefly)**
@@ -181,7 +181,7 @@ At notch scale, cuteness comes from baby-schema proportions: a big head and body
   3. A quick tail swish confirms the borrowed connection.
 - **Build cost.** Medium-high. Animal features need more frames or rigging. It is the best "cool" silhouette at 24 px (ears) but the most art time.
 
-**Pick:** Plovik for the hackathon. It has the best effort-to-charm ratio, a story hook (Plov-hack, "borrowing rice from the neighbor"), and is trivially themable per state. Optionally steal Lumo's lantern for Plovik's antenna tip.
+**Pick:** Bib for the hackathon. It has the best effort-to-charm ratio, a story hook (Plov-hack, "borrowing rice from the neighbor"), and is trivially themable per state. Optionally steal Lumo's lantern for Bib's antenna tip.
 
 ### Gaps
 - No sourced pixel dimensions were found for the MacBook notch or menu-bar height, or for Dynamic-Island-style overlays on Windows/Linux. Measure on target hardware.
@@ -204,7 +204,7 @@ Use one priority-ordered state machine driven by agent events, using the same ho
 ### Inferences
 **State table (priority 1 = highest; a higher-priority state preempts a lower one)**
 
-| Prio | State | Trigger (event) | Pet animation and expression (Plovik) | Notch behavior and text | Loop? | Sound | Screen-reader label |
+| Prio | State | Trigger (event) | Pet animation and expression (Bib) | Notch behavior and text | Loop? | Sound | Screen-reader label |
 |---|---|---|---|---|---|---|---|
 | 1 | needs_permission | Agent wants to search, borrow a peer, send SMS, or run a tool | Stands up, wide eyes, antenna forms a "?"; points at the buttons; gentle 1x hop on entry, then still | Expands. Plain-language request + **Allow / Deny** (+ "Always for this peer") + keyboard shortcuts. Stays until answered; never auto-approves | Static after entry | Single soft chime if app not focused | Announce: "Permission needed: use Anna's phone to search the web. Allow or Deny." |
 | 1 | ask_choice | Agent asks a multiple-choice question | Holds up N tiny cards or grains; eyes glance between them; when hovering an option, the pet looks at it | Expands with numbered options (1–4 keys) | Static | Same chime | Announce question and options |
@@ -217,7 +217,7 @@ Use one priority-ordered state machine driven by agent events, using the same ho
 | 6 | thinking | Router deciding, or model prefill | Eyes half-lid and look up; antenna sways slowly | Compact | Loop, but only shown if > 300 ms | None | "Thinking" |
 | 7 | listening | Hotkey or voice active, user typing | One antenna wiggle; eyes widen slightly and face the user | Compact input affordance | Static | Optional mic-on tick | "Listening" |
 | 8 | success | Answer delivered or queue drained | Happy squint `^ ^` + a small hop (200–400 ms); first queue-drain of the day gets a bow | Shrinks back after 2–3 s; "Answer ready" only if the app is unfocused | One-shot | Optional soft "pop" only if unfocused | Announce "Answer ready" only if unfocused |
-| 9 | idle | Nothing happening | Near-still; blink every 4–8 s (randomized) | Collapsed | Blink only | None | "Plovik, idle, online" |
+| 9 | idle | Nothing happening | Near-still; blink every 4–8 s (randomized) | Collapsed | Blink only | None | "Bib, idle, online" |
 | 10 | sleeping / low_battery | No activity for 10 min, or battery < 20%, or Low Power Mode | Eyes closed, "z" every ~6 s; on low battery, curls up and stops all loops | Collapsed; low-battery glyph | Static under low battery | None | "Sleeping" / "Low battery: animations paused" |
 
 **Transitions and timing**
@@ -299,7 +299,7 @@ For one person with under 8 hours of asset time, a code-drawn vector pet (SVG + 
 
 **Recommended stack**
 - **Default plan (8 h of asset work):**
-  - Plovik as code-drawn SVG plus CSS keyframes in the widget's web view, with one `data-state` attribute set by the agent's event bus.
+  - Bib as code-drawn SVG plus CSS keyframes in the widget's web view, with one `data-state` attribute set by the agent's event bus.
   - Two layers: `data-net="online|borrowed|sms|offline|queued"` and `data-activity="idle|listening|thinking|answering|success|error|permission|choice|sleep"`.
   - Eyes, antenna path, glow and badge are separate SVG groups, each with its own animation.
   - On a native SwiftUI Mac notch, the same shapes map to `Capsule`/`Ellipse`/`Path` with `.animation`, and you share the state enum.
@@ -309,7 +309,7 @@ For one person with under 8 hours of asset time, a code-drawn vector pet (SVG + 
 - **Rive only if** someone already knows it and the team pays for one Cadet seat to remove the splash. Otherwise the demo shows Rive branding. Its state machine plus layers maps one-to-one to the two-layer design above.
 - **Lottie:** pull one or two free LottieFiles flourishes (confetti on first queue drain, a signal-wave on peer found) under the Simple License, and credit the creators anyway.
 
-**Asset-time budget (Plovik, SVG route)**
+**Asset-time budget (Bib, SVG route)**
 1. Base body, eyes and antenna: 1 h.
 2. Eye set (blink, squint, wide, half, side, sweat): 1 h.
 3. Antenna variants (droop, stretch-to-peer, envelope, "?"): 1.5 h.
@@ -390,7 +390,7 @@ The pet is decoration plus redundancy, never the only channel. Every state needs
 ### Inferences
 **Concrete rules**
 1. **Text equivalent for every state.**
-   - The pet element gets an accessible name plus value, e.g. "Plovik — searching the web via Anna's iPhone". Update the value on state change.
+   - The pet element gets an accessible name plus value, e.g. "Bib — searching the web via Anna's iPhone". Update the value on state change.
    - Mark purely decorative sub-parts (hearts, steam) as hidden from assistive tech.
 2. **Announcements: important changes only.** These are permission needed, choice needed, answer ready (if unfocused), went offline, back online, queue sent, and error. Never announce thinking, answering or idle churn.
    - Web view: an `aria-live="polite"` region for status and an `assertive` one, or `role="alertdialog"`, for permission.

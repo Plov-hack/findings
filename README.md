@@ -7,7 +7,7 @@ It is an offline-first agent that runs on your own devices:
 - A small router model, fine-tuned with distil labs, decides whether to answer locally or search the web.
 - When your device has no internet, it borrows the connection of a nearby device in the swarm. Only a tiny encrypted question goes out and a compact answer (about 0.9 KB) comes back.
 - When nothing is connected, the question waits in a queue and sends itself as soon as any device gets signal. Answers are shared across the swarm.
-- **Plovik**, a pet that lives in the MacBook notch (a top-center pill on Windows and Linux), shows what the agent is doing, keeps you updated, and asks you right there when the agent needs permission or a choice.
+- **Bib**, a pet that lives in the MacBook notch (a top-center pill on Windows and Linux), shows what the agent is doing, keeps you updated, and asks you right there when the agent needs permission or a choice.
 
 ## What's here
 
@@ -29,7 +29,7 @@ It is an offline-first agent that runs on your own devices:
 | Local inference | llama.cpp `llama-server` with GGUF on all three operating systems |
 | Agent core | One Python asyncio daemon: router, permission policy, swarm, queue, UI socket |
 | UI | Tauri 2 on Mac, Windows and Linux, with a native panel over the Mac notch; SwiftUI + DynamicNotchKit as the Mac fallback |
-| Pet | Plovik, a rice grain with a glowing antenna, drawn in SVG + CSS |
+| Pet | Bib, a rice grain with a glowing antenna, drawn in SVG + CSS |
 | Swarm | zeroconf discovery, encrypted TCP, the gateway as a blind relay to an answer server |
 | Web answers | Tavily search, then Gemini compresses the result to about 500 bytes |
 | Last mile and trust | Vonage SMS fallback and Vonage Verify codes to admit new devices |
